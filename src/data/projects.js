@@ -1,57 +1,95 @@
 
 export const projects = [
-    {
-      id: '01',
-      slug: 'logistics-monitoring',
-      title: 'Logistics Monitoring System',
-      year:'2026',
-      category: 'Operational System',
-      description:
-        'A web-based platform for shipment monitoring, delivery validation, and operational reporting.',
-      stack: ['CodeIgniter 3', 'PHP', 'MySQL'],
-      status: 'Professional Experience',
-      image: 'https://res.cloudinary.com/hnkrwjaj/image/upload/v1795521014/rolun.webp',
-      videoUrl:'https://res.cloudinary.com/hnkrwjaj/video/upload/v1795514774/landing_page_rolun_coffee.mp4',
-      featured: true,
+  {
+    id: '01',
+    slug: 'logistics-monitoring',
+    title: 'Logistics Monitoring System',
+    year: '2026',
+    category: {
+      en: 'Operational System',
+      id: 'Sistem Operasional',
     },
-    {
-      id: '02',
-      slug: 'e-voucher',
-      title: 'E-Voucher Management',
-      year:'2024',
-      category: 'Business Application',
-      description:
-        'An internal application for voucher management, transaction monitoring, and multi-role operations.',
-      stack: ['CodeIgniter 3', 'PHP', 'MySQL'],
-      status: 'Professional Experience',
-      image: '/images/projects/voucher.jpg',
-      featured: true,
+    description: {
+      en: 'A centralized logistics platform designed to streamline shipment tracking, validate proof of delivery, and provide operational visibility through structured monitoring and reporting.',
+      id: 'Platform logistik terpusat untuk mempermudah pelacakan pengiriman, validasi bukti pengiriman, serta meningkatkan visibilitas operasional melalui monitoring dan pelaporan yang terstruktur.',
     },
-    {
-      id: '03',
-      slug: 'restaurant-management',
-      title: 'Restaurant Management',
-      year:'2026',
-      category: 'Full Stack Application',
-      description:
-        'A restaurant management application with menu, category, and variant management.',
-      stack: ['Laravel', 'React', 'MySQL'],
-      status: 'Personal Project',
-      image: '/images/projects/restaurant.jpg',
-      featured: true,
+    stack: ['CodeIgniter 3', 'PHP', 'MySQL'],
+    status: 'Professional Experience',
+    image: 'https://res.cloudinary.com/hnkrwjaj/image/upload/v1795521014/rolun.webp',
+    videoUrl: 'https://res.cloudinary.com/hnkrwjaj/video/upload/v1795514774/landing_page_rolun_coffee.mp4',
+    featured: true,
+  },
+  {
+    id: '06',
+    slug: 'supaneko',
+    title: 'Supaneko',
+    year: '2026',
+    category: {
+      en: 'Warehouse Management',
+      id: 'Manajemen Gudang',
     },
-    {
-      id: '04',
-      slug: 'warehouse-finance',
-      title: 'Warehouse & Finance System',
-      year:'2026',
-      category: 'Business Management System',
-      description:
-        'A business system concept covering inventory, purchasing, sales, and financial operations.',
-      stack: ['Laravel', 'Filament'],
-      status: 'In Development / Concept',
-      image: '/images/projects/warehouse.jpg',
-      featured: true,
+    description: {
+      en: 'A warehouse management platform built to simplify inventory operations, organize stock movements, and improve visibility across warehouse activities through an integrated digital workflow.',
+      id: 'Platform manajemen gudang yang dirancang untuk menyederhanakan pengelolaan inventaris, mengatur pergerakan stok, dan meningkatkan visibilitas aktivitas gudang melalui alur kerja digital yang terintegrasi.',
     },
-  ]
-  
+    stack: ['CodeIgniter 3', 'PHP', 'MySQL'],
+    status: 'Professional Experience',
+    image: 'https://res.cloudinary.com/hnkrwjaj/image/upload/v1795804701/Screenshot_2026-11-28_at_01.29.16.png',
+    videoUrl: 'https://res.cloudinary.com/hnkrwjaj/video/upload/v1796201656/supaneko.mov',
+    featured: true,
+  },
+  {
+    id: '02',
+    slug: 'e-voucher',
+    title: 'E-Voucher Management',
+    year: '2024',
+    category: {
+      en: 'Business Application',
+      id: 'Aplikasi Bisnis',
+    },
+    description: {
+      en: 'An internal business application developed to centralize voucher distribution, manage transactions, and coordinate multi-role operations, making business processes more organized and traceable.',
+      id: 'Aplikasi internal perusahaan untuk memusatkan distribusi voucher, mengelola transaksi, dan mengoordinasikan operasional dengan berbagai hak akses agar proses bisnis lebih terorganisir dan mudah ditelusuri.',
+    },
+    stack: ['CodeIgniter 3', 'PHP', 'MySQL'],
+    status: 'Professional Experience',
+    image: '/images/projects/voucher.jpg',
+    featured: true,
+  },
+  {
+    id: '03',
+    slug: 'restaurant-management',
+    title: 'Restaurant Management',
+    year: '2026',
+    category: {
+      en: 'Full Stack Application',
+      id: 'Aplikasi Full Stack',
+    },
+    description: {
+      en: 'A full-stack restaurant management application focused on simplifying menu administration, organizing categories, and managing product variants through a structured REST API architecture.',
+      id: 'Aplikasi manajemen restoran berbasis full stack yang berfokus pada pengelolaan menu, pengorganisasian kategori, dan pengaturan varian produk melalui arsitektur REST API yang terstruktur.',
+    },
+    stack: ['Laravel', 'React', 'MySQL'],
+    status: 'Personal Project',
+    image: 'https://res.cloudinary.com/hnkrwjaj/image/upload/v1796202728/restaurant.webp',
+    featured: true,
+  },
+  {
+    id: '04',
+    slug: 'warehouse-finance',
+    title: 'Warehouse & Finance System',
+    year: '2026',
+    category: {
+      en: 'Business Management System',
+      id: 'Sistem Manajemen Bisnis',
+    },
+    description: {
+      en: 'An integrated business management system concept connecting inventory, procurement, sales, and financial operations into a unified platform for better workflow coordination and business insights.',
+      id: 'Konsep sistem manajemen bisnis terintegrasi yang menghubungkan inventaris, pengadaan, penjualan, dan operasional keuangan dalam satu platform untuk meningkatkan koordinasi alur kerja dan visibilitas bisnis.',
+    },
+    stack: ['Laravel', 'Filament'],
+    status: 'In Development / Concept',
+    image: '/images/projects/warehouse.jpg',
+    featured: true,
+  },
+];
