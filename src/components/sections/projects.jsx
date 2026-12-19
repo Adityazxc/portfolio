@@ -1,190 +1,510 @@
-
-import { motion } from 'framer-motion'
-import { ArrowUpRight, ArrowRight } from 'lucide-react'
-import { projects } from '../../data/projects'
 import { useState } from 'react'
-import { useLanguage } from '../../contexts/LanguageContext'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  MoveHorizontal,
+  Sparkles,
+} from 'lucide-react'
 
+import { projects } from '../../data/projects'
+import { useLanguage } from '../../contexts/LanguageContext'
 import PreviewMedia from './previewMedia'
 
-const ProjectCard = ({ project, index, language }) => {
-  const [isHovered, setIsHovered] = useState(false)
+// ==========================================
+// PROJECT CARD
+// ==========================================
 
-  const status = {
-    en: project.status,
-    id: {
-      'Professional Experience': 'Pengalaman Profesional',
-      'Personal Project': 'Proyek Personal',
-      'In Development / Concept': 'Dalam Pengembangan / Konsep',
-    }[project.status] || project.status,
-  }
+const ProjectCard = ({
+  project,
+  index,
+  activeIndex,
+  setActiveIndex,
+  language,
+}) => {
+  const offset = index - activeIndex
+  const isActive = offset === 0
+  const [isHovered, setIsHovered] = useState(false)
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 35 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.65, delay: index * 0.1 }}
-      className={index === 0 ? 'md:col-span-7' : 'md:col-span-5'}
+      initial={false}
+      animate={{
+        x: `${offset * 108}%`,
+        scale: isActive ? 1 : 0.82,
+        opacity: Math.abs(offset) > 1 ? 0 : isActive ? 1 : 0.65,
+      }}
+      transition={{
+        type: 'spring',
+        stiffness: 100,
+        damping: 24,
+      }}
+      onClick={() => {
+        if (!isActive) setActiveIndex(index)
+      }}
+      className={`absolute left-1/2 top-0 w-[86vw] max-w-[790px] -translate-x-1/2 ${
+        isActive ? 'z-20' : 'z-10 cursor-pointer'
+      }`}
     >
       <a
         href={`/projects/${project.slug}`}
+        onClick={(e) => {
+          if (!isActive) e.preventDefault()
+        }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className="group block"
       >
-        {/* Project Preview */}
-        <div className="relative aspect-[5/3] overflow-hidden bg-[#E7E5DE]">
-          <div className="absolute inset-0 flex items-center justify-center p-4 md:p-6">
-            <div className="flex h-full w-full flex-col overflow-hidden border border-black/15 bg-paper shadow-xl transition-transform duration-700 group-hover:scale-[1.03]">
+        <div className="overflow-hidden rounded-[18px] border border-white/90 bg-white p-2.5 shadow-[0_20px_70px_rgba(27,94,139,0.18)] md:rounded-[22px] md:p-3.5">
 
-              {/* Header Bar */}
-              <div className="flex shrink-0 items-center justify-between border-b border-black/10 px-4 py-2.5">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-accent" />
-                  <span className="font-mono text-[9px] uppercase tracking-widest">
-                    {project.category[language]}
-                  </span>
-                </div>
+          {/* Preview */}
+          <div className="relative aspect-[5/3] overflow-hidden rounded-xl bg-[#E7E5DE]">
 
-                <span className="text-xs text-ink/40">
-                  AF / {project.id}
+            <PreviewMedia
+              image={project.image}
+              videoUrl={project.videoUrl}
+              alt={project.title}
+              isHovered={isHovered && isActive}
+            />
+
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
+
+            {/* Category */}
+            <div className="absolute left-3 top-3 z-10 flex flex-wrap items-center gap-2 md:left-5 md:top-5">
+
+              <span className="rounded-full bg-white/95 px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider text-[#243B50] shadow-sm">
+                {project.category[language]}
+              </span>
+
+              {project.featured && (
+                <span className="flex items-center gap-1.5 rounded-full bg-[#EF633E] px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider text-white">
+                  <Sparkles size={10} />
+                  Featured
                 </span>
-              </div>
+              )}
+            </div>
 
-              {/* Media Preview */}
-              <div className="relative flex-1 overflow-hidden">
-                <PreviewMedia
-                  image={project.image}
-                  videoUrl={project.videoUrl}
-                  alt={project.title}
-                  isHovered={isHovered}
-                />
-              </div>
+            {/* Open */}
+            <div className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white backdrop-blur-md transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#EF633E] md:right-5 md:top-5 md:h-11 md:w-11">
+              <ArrowUpRight size={19} />
+            </div>
+
+            {/* Project ID */}
+            <div className="absolute bottom-3 left-3 z-10 md:bottom-5 md:left-5">
+              <span className="font-mono text-[9px] tracking-[0.2em] text-white">
+                PROJECT / {project.id}
+              </span>
+            </div>
+
+            {/* Year */}
+            <div className="absolute bottom-3 right-3 z-10 md:bottom-5 md:right-5">
+              <span className="font-mono text-[10px] tracking-wider text-white">
+                {project.year}
+              </span>
             </div>
           </div>
 
-          <div className="absolute bottom-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white shadow-md transition-transform duration-300 group-hover:rotate-45">
-            <ArrowUpRight size={20} />
-          </div>
-        </div>
+          {/* Footer */}
+          <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 md:px-2.5 md:pt-4">
 
-        {/* Project Information */}
-        <div className="mt-5 flex items-start justify-between gap-4">
-          <div>
-            <p className="font-mono text-[10px] tracking-widest text-accent">
-              PROJECT {project.id} / {project.category[language]}
-            </p>
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#EF633E]" />
 
-            <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight md:text-3xl">
-              {project.title}
-            </h3>
+              <h3 className="truncate font-display text-lg font-semibold tracking-tight text-[#202B32] md:text-xl">
+                {project.title}
+              </h3>
+            </div>
 
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/55">
-              {project.description[language]}
-            </p>
-
-            <p className="mt-3 font-mono text-[10px] uppercase tracking-wider text-ink/40">
-              {status[language]}
-            </p>
-          </div>
-
-          <ArrowUpRight
-            className="mt-2 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-            size={22}
-          />
-        </div>
-
-        {/* Tech Stack */}
-        <div className="mt-5 flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="border border-black/15 px-3 py-1.5 font-mono text-[10px] text-ink/60"
-            >
-              {tech}
+            <span className="shrink-0 font-mono text-[9px] text-black/40">
+              {project.id} / {String(projects.length).padStart(2, '0')}
             </span>
-          ))}
+          </div>
+
         </div>
       </a>
     </motion.article>
   )
 }
 
+// ==========================================
+// PROJECT SECTION
+// ==========================================
+
 const Projects = () => {
   const { language } = useLanguage()
+
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
+
+  const total = projects.length
 
   const content = {
     en: {
       eyebrow: '02 / SELECTED WORKS',
-      title: 'Selected projects',
+      title: 'A little showcase',
       description:
-        "A collection of applications and digital solutions I've contributed to and developed.",
-      projectLabel: 'PROJECT',
-      closing: 'Have a project in mind?',
-      cta: "Let's talk",
+        'A collection of digital experiences, systems, and creative solutions built with purpose.',
+      drag: 'DRAG TO EXPLORE',
+      overview: 'PROJECT OVERVIEW',
+      details: 'PROJECT DETAILS',
+      stack: 'BUILT WITH',
+      year: 'YEAR',
+      status: 'STATUS',
+      category: 'CATEGORY',
+      explore: 'EXPLORE PROJECT',
+      closing: 'Have something in mind?',
+      cta: "Let's create together",
     },
+
     id: {
       eyebrow: '02 / PROYEK PILIHAN',
-      title: 'Proyek pilihan',
+      title: 'A little showcase',
       description:
-        'Kumpulan aplikasi dan solusi digital yang telah saya kembangkan maupun kontribusikan.',
-      projectLabel: 'PROYEK',
-      closing: 'Punya ide proyek?',
-      cta: 'Mari berdiskusi',
+        'Kumpulan pengalaman digital, sistem, dan solusi kreatif yang dibangun dengan tujuan.',
+      drag: 'GESER UNTUK MENJELAJAHI',
+      overview: 'RINGKASAN PROJECT',
+      details: 'DETAIL PROJECT',
+      stack: 'DIBANGUN DENGAN',
+      year: 'TAHUN',
+      status: 'STATUS',
+      category: 'KATEGORI',
+      explore: 'JELAJAHI PROJECT',
+      closing: 'Punya sesuatu untuk dibuat?',
+      cta: 'Mari berkolaborasi',
     },
   }
 
-  const text = content[language]
+  const text = content[language] || content.en
 
+  const statusLabels = {
+    'Professional Experience': {
+      en: 'Professional Experience',
+      id: 'Pengalaman Profesional',
+    },
+    'Personal Project': {
+      en: 'Personal Project',
+      id: 'Proyek Personal',
+    },
+    'In Development / Concept': {
+      en: 'In Development / Concept',
+      id: 'Dalam Pengembangan / Konsep',
+    },
+  }
+
+  const nextProject = () => {
+    setActiveIndex((prev) => (prev + 1) % total)
+  }
+
+  const prevProject = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total)
+  }
+
+  const handleDragEnd = (_, info) => {
+    setIsDragging(false)
+
+    if (info.offset.x < -60) {
+      nextProject()
+    } else if (info.offset.x > 60) {
+      prevProject()
+    }
+  }
+
+  if (!total) return null
+
+  const activeProject = projects[activeIndex]
   return (
-    <section id="works" className="border-t border-black/10">
-      <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-12 lg:px-16 lg:py-32">
+    <section
+      id="works"
+      className="relative isolate overflow-hidden border-t border-black/10 bg-[#8BCBF0]"
+    >
 
-        {/* Section Heading */}
-        <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      {/* BACKGROUND */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+
+        <div className="absolute inset-0 bg-gradient-to-b from-[#6CB6E9] via-[#94D0F1] to-[#B9E3F7]" />
+
+        <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-white/30 blur-[100px]" />
+
+        <div className="absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-[#D8F2FF]/50 blur-[120px]" />
+
+        <div className="absolute left-1/2 top-[45%] h-80 w-[70%] -translate-x-1/2 rounded-full bg-white/20 blur-[100px]" />
+
+        {/* DOT GRID */}
+        <div
+          className="absolute inset-0 opacity-[0.09]"
+          style={{
+            backgroundImage:
+              'radial-gradient(#ffffff 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+          }}
+        />
+
+      </div>
+
+      <div className="mx-auto max-w-[1600px] px-5 py-24 md:px-12 md:py-32 lg:px-16">
+
+        {/* HEADER */}
+        <div className="mb-16 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
+
           <div>
-            <p className="font-mono text-xs tracking-widest text-accent">
-              {text.eyebrow}
-            </p>
+            <div className="flex items-center gap-2">
 
-            <h2 className="mt-5 font-display text-5xl font-semibold tracking-tight md:text-7xl">
-              {text.title}<span className="text-accent">.</span>
+              <span className="h-2 w-2 rounded-full bg-[#EF633E]" />
+
+              <p className="font-mono text-xs tracking-[0.2em] text-[#24536F]">
+                {text.eyebrow}
+              </p>
+
+            </div>
+
+            <h2 className="mt-5 font-display text-5xl font-semibold tracking-tight text-[#102F43] md:text-7xl">
+              {text.title}
+              <span className="text-white">.</span>
             </h2>
           </div>
 
-          <p className="max-w-xs text-sm leading-relaxed text-ink/55">
+          <p className="max-w-xs text-sm leading-relaxed text-[#24536F]/80">
             {text.description}
           </p>
+
         </div>
 
-        {/* Project Grid */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-12">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              language={language}
-            />
-          ))}
-        </div>
+        {/* CAROUSEL */}
+        <div className="relative">
 
-        {/* Bottom CTA */}
-        <div className="mt-20 border-t border-black/15 pt-8">
+          {/* DRAG AREA */}
+          <motion.div
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.12}
+            dragMomentum={false}
+            onDragStart={() => setIsDragging(true)}
+            onDragEnd={handleDragEnd}
+            className={`relative h-[260px] touch-pan-y select-none sm:h-[360px] md:h-[490px] lg:h-[530px] ${
+              isDragging ? 'cursor-grabbing' : 'cursor-grab'
+            }`}
+          >
+
+            {projects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                activeIndex={activeIndex}
+                setActiveIndex={setActiveIndex}
+                language={language}
+              />
+            ))}
+
+          </motion.div>
+
+          {/* DRAG HINT */}
+          <div className="mt-2 flex items-center justify-center gap-2 text-[#24536F]/60">
+
+            <MoveHorizontal size={14} />
+
+            <span className="font-mono text-[9px] tracking-[0.2em]">
+              {text.drag}
+            </span>
+
+          </div>
+
+          {/* PAGINATION */}
+          <div className="mt-6 flex items-center justify-center gap-2">
+
+            {projects.map((project, index) => (
+              <button
+                key={project.id}
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Go to project ${index + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-500 ${
+                  activeIndex === index
+                    ? 'w-7 bg-[#EF633E]'
+                    : 'w-5 bg-[#27678E]/25 hover:bg-[#27678E]/50'
+                }`}
+              />
+            ))}
+
+          </div>
+
+          {/* NAVIGATION */}
+          <div className="mt-5 flex justify-center gap-3">
+
+            <button
+              onClick={prevProject}
+              aria-label="Previous project"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/70 bg-white text-[#173B53] shadow-sm transition-all hover:-translate-y-1 hover:bg-[#EF633E] hover:text-white"
+            >
+              <ArrowLeft size={18} />
+            </button>
+
+            <button
+              onClick={nextProject}
+              aria-label="Next project"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/70 bg-white text-[#173B53] shadow-sm transition-all hover:-translate-y-1 hover:bg-[#EF633E] hover:text-white"
+            >
+              <ArrowRight size={18} />
+            </button>
+
+          </div>
+
+        </div>
+                {/* ================================== */}
+        {/* PROJECT INFORMATION */}
+        {/* DESCRIPTION LEFT / DETAILS RIGHT */}
+        {/* ================================== */}
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeProject.id}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35 }}
+            className="mx-auto mt-14 max-w-6xl"
+          >
+
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-[1.35fr_0.85fr] md:gap-12 lg:gap-20">
+
+              {/* LEFT: DESCRIPTION */}
+              <div className="flex flex-col justify-between">
+
+                <div>
+                  <div className="flex items-center gap-2">
+
+                    <span className="h-2 w-2 rounded-full bg-[#EF633E]" />
+
+                    <p className="font-mono text-[10px] tracking-[0.2em] text-[#24536F]/70">
+                      {text.overview} / {activeProject.id}
+                    </p>
+
+                  </div>
+
+                  <h3 className="mt-5 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-[#102F43] md:text-4xl lg:text-5xl">
+                    {activeProject.title}
+                    <span className="text-white">.</span>
+                  </h3>
+
+                  <p className="mt-5 max-w-xl text-sm leading-7 text-[#24536F]/85 md:text-base">
+                    {activeProject.description[language]}
+                  </p>
+                </div>
+
+                {/* EXPLORE BUTTON */}
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+
+                  <a
+                    href={`/projects/${activeProject.slug}`}
+                    className="group inline-flex items-center gap-3 rounded-full bg-[#173B53] px-6 py-3 font-mono text-[10px] tracking-widest text-white transition-all hover:bg-[#EF633E]"
+                  >
+                    {text.explore}
+
+                    <ArrowUpRight
+                      size={15}
+                      className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                    />
+                  </a>
+
+                  {activeProject.featured && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EF633E]/30 bg-white/40 px-3 py-2 font-mono text-[9px] uppercase tracking-wider text-[#B64D31]">
+                      <Sparkles size={11} />
+                      Featured
+                    </span>
+                  )}
+
+                </div>
+
+              </div>
+
+              {/* RIGHT: METADATA */}
+              <div className="border-t border-[#24536F]/20 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0 lg:pl-12">
+
+                <p className="mb-6 font-mono text-[10px] tracking-[0.2em] text-[#24536F]/60">
+                  {text.details}
+                </p>
+
+                <div className="grid grid-cols-2 gap-x-5 gap-y-7">
+
+                  {/* YEAR */}
+                  <div>
+                    <p className="font-mono text-[9px] tracking-widest text-[#24536F]/55">
+                      {text.year}
+                    </p>
+
+                    <p className="mt-2 text-sm font-semibold text-[#173B53]">
+                      {activeProject.year}
+                    </p>
+                  </div>
+
+                  {/* CATEGORY */}
+                  <div>
+                    <p className="font-mono text-[9px] tracking-widest text-[#24536F]/55">
+                      {text.category}
+                    </p>
+
+                    <p className="mt-2 text-sm font-semibold text-[#173B53]">
+                      {activeProject.category[language]}
+                    </p>
+                  </div>
+
+                  {/* STATUS */}
+                  <div className="col-span-2">
+                    <p className="font-mono text-[9px] tracking-widest text-[#24536F]/55">
+                      {text.status}
+                    </p>
+
+                    <p className="mt-2 text-sm font-semibold text-[#173B53]">
+                      {statusLabels[activeProject.status]?.[language] || activeProject.status}
+                    </p>
+                  </div>
+
+                  {/* TECH STACK */}
+                  <div className="col-span-2">
+                    <p className="font-mono text-[9px] tracking-widest text-[#24536F]/55">
+                      {text.stack}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap gap-2">
+
+                      {activeProject.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-[#24536F]/20 bg-white/40 px-3 py-1.5 font-mono text-[10px] text-[#24536F]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* BOTTOM CTA */}
+        <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-[#24536F]/20 pt-8 md:flex-row md:items-center">
+
+          <h3 className="font-display text-xl font-medium text-[#102F43] md:text-2xl">
+            {text.closing}
+          </h3>
+
           <a
             href="#contact"
-            className="group flex items-center justify-between"
+            className="group inline-flex items-center gap-3 rounded-full bg-[#173B53] px-6 py-3 text-sm text-white transition-all duration-300 hover:bg-[#EF633E]"
           >
-            <span className="font-display text-xl font-medium md:text-2xl">
-              {text.closing}
-            </span>
+            {text.cta}
 
-            <span className="flex items-center gap-3 text-sm text-accent">
-              {text.cta}
-              <ArrowRight className="transition-transform group-hover:translate-x-2" />
-            </span>
+            <ArrowUpRight
+              size={17}
+              className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
           </a>
+
         </div>
 
       </div>

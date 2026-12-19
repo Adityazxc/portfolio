@@ -69,7 +69,7 @@ const Navbar = () => {
           ))}
 
           <a
-            href="#contact"
+            href="https://wa.me/6288218018668"
             className="flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-white transition-all hover:bg-accent"
           >
             {cta}
@@ -108,7 +108,7 @@ const Navbar = () => {
             ))}
 
             <a
-              href="#contact"
+              href="https://wa.me/6288218018668"
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2 font-medium text-accent"
             >
