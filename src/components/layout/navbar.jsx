@@ -49,7 +49,7 @@ const Navbar = () => {
   )
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-paper/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-black/10 bg-[#F8FAFC] backdrop-blur-md">
       <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 md:px-12 lg:px-16">
 
         <a href="#" className="font-display text-2xl font-bold tracking-tighter">
