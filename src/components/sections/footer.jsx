@@ -18,7 +18,7 @@ const Footer = () => {
 
                 <div className="mt-10 flex flex-wrap items-center gap-4">
                     <a
-                        href="mailto:your-email@example.com"
+                        href="mailto:adityaads623@gmail.com"
                         className="inline-flex items-center gap-3 bg-accent px-7 py-4 text-sm font-medium transition-colors hover:bg-white hover:text-ink"
                     >
                         Get in touch ↗
